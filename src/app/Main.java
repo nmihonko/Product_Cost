@@ -3,27 +3,25 @@ package app;
 public class Main {
 
     public static void main(String[] args) {
-        // Отримуємо вхідні дані
-        String[] data = getData();
-        // Формуємо об'єкт з вхідних даних
+        String[] data = getData("Shampoo", 12, 14.5);
+
         Product product = new Product(data[0], Integer.parseInt(data[1]), Double.parseDouble(data[2]));
-        // Розраховуємо базову вартість товару
+
         CalcCostBase costBase = new CalcCostBase();
         double baseCost = costBase.calcCostBase(product);
-        // Розраховуємо вартість товару, з урахуванням доставки
-        CalcCostDelivery costDelivery = new CalcCostDelivery();
-        double deliveryCost = costDelivery.calcCost(product);
-        // Формуємо виведення
-        String baseOutput = product + "\nCost is " + Constants.CURRENCY + " " + baseCost + ".";
-        String deliveryOutput = product + "\nCost is " + Constants.CURRENCY + " " + deliveryCost + ".";
-        // Виводимо результат
+
+        CalcCostDelivery costDelivery = new CalcCostDelivery(costBase);
+        double deliveryCost = costDelivery.calcCostBase(product);
+
+        String baseOutput = String.format("%s%nCost without delivery (Quota is %s) is %s %.1f.", product, product.getQuota(), Constants.CURRENCY, baseCost);
+        String deliveryOutput = String.format("%s%nCost with delivery (Quota is %s) is %s %.1f.", product, product.getQuota(), Constants.CURRENCY, deliveryCost);
+
         getOutput(baseOutput);
         getOutput(deliveryOutput);
     }
 
-    // Набір вхідних даних
-    public static String[] getData() {
-        return new String[]{"abc", "5", "2.5"};
+    public static String[] getData(String nameOfProduct, int quota, double priceOfProduct) {
+        return new String[]{nameOfProduct, String.valueOf(quota), String.valueOf(priceOfProduct)};
     }
 
     public static void getOutput(String output) {
