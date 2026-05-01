@@ -18,6 +18,7 @@ public class Main {
 
         getOutput(baseOutput);
         getOutput(deliveryOutput);
+
     }
 
     public static String[] getData(String nameOfProduct, int quota, double priceOfProduct) {
