@@ -21,8 +21,8 @@ public class Main {
 
     }
 
-    public static String[] getData(String nameOfProduct, int quota, double priceOfProduct) {
-        return new String[]{nameOfProduct, String.valueOf(quota), String.valueOf(priceOfProduct)};
+    public static String[] getData(String productName, int quota, double productPrice) {
+        return new String[]{productName, String.valueOf(quota), String.valueOf(productPrice)};
     }
 
     public static void getOutput(String output) {
